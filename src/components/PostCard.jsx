@@ -47,7 +47,7 @@ function handleLike() {
             onClick={handleLike}
             aria-pressed={Boolean(post.liked)}
           >
-            {post.liked ? "❤️ Đã thích" : "Thích"}
+            {post.liked ? "♥︎ Đã thích" : "♡ Thích"}
           </button>
         </div>
       </div>
