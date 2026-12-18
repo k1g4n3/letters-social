@@ -11,3 +11,112 @@ body { margin: 0; background: #0e2926; color: #0e2926; font-family: Arial, sans-
 button { background: #00a18f; color: white; border: 0; border-radius: 8px; padding: 10px 15px; cursor: pointer; }
 button:hover { background: #007d6b; }
 .footer { text-align: center; padding: 20px; background: #e2e8f0; }
+
+/* Form tạo bài viết - Buổi 6 */
+.post-form-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px #0001;
+}
+
+.post-form-card h2 {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #00ffae;
+}
+
+.error-text {
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.topic-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  background: #dbeafe;
+  color: #00c5c5;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Floating emoji effect when liking a post */
+.like-button-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.floating-like-emoji {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  z-index: 1;
+  font-size: 28px;
+  line-height: 1;
+  pointer-events: none;
+  animation: float-like-emoji 900ms ease-out forwards;
+}
+
+@keyframes float-like-emoji {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -65px) scale(1);
+  }
+}
+
+
+/* Visual state for a post that has been liked */
+button.liked-button {
+  background: hsl(302, 100%, 92%);
+  color: #e11d48;
+}
+
+button.liked-button:hover {
+  background: #ffaef8;
+}
