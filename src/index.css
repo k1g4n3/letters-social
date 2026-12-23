@@ -120,3 +120,63 @@ button.liked-button {
 button.liked-button:hover {
   background: #ffaef8;
 }
+
+.empty-feed {
+    margin-top: 18px;
+    padding: 35px 20px;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+}
+
+.feed-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.feed-controls button {
+    display: inline-block;
+}
+
+.post-content {
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: pre-wrap;
+}
+
+.topic-filter-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    margin: 15px 0;
+    padding: 0;
+    text-align: left;
+}
+
+.topic-filter-container label {
+    color: white;
+}
+
+.topic-filter-container select {
+    margin: 0;
+}
+
+.liked-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0;
+    color: white;
+    cursor: pointer;
+}
+
+.liked-filter input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #00a18f;
+}
