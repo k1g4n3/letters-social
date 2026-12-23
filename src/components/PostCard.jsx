@@ -3,6 +3,8 @@ import { useState } from "react";
 function PostCard({ post, onLike }) {
   const [showHeart, setShowHeart] = useState(false);
   const [animationKey, setAnimationKey] = useState(0);
+  const [expanded, setExpanded] = useState(false);
+  const isLongPost = post.content.length > 120;
 
   console.log("Render PostCard:", post.id);
 
@@ -28,7 +30,15 @@ function handleLike() {
         </div>
         <span>{post.time}</span>
       </div>
-      <p>{post.content}</p>
+      {/* <p>{post.content}</p> */}
+      <p className="post-content">{expanded || !isLongPost
+        ? post.content
+        : post.content.slice(0, 120) + '...'}</p>
+      {isLongPost && (
+        <button type="button" onClick={() => setExpanded(v => !v)}>
+          {expanded ? 'Thu gọn' : 'Xem thêm'}
+        </button>
+      )}
       <div className="post-actions">
         <span>{post.likes} lượt thích</span>
         <div className="like-button-container">
