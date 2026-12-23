@@ -8,6 +8,13 @@ import { initialPosts } from "./data/posts";
 function App() {
   const [posts, setPosts] = useState(initialPosts);
   const [showFeed, setShowFeed] = useState(true);
+  const [showForm, setShowForm] = useState(false);
+  const [selectedTopic, setSelectedTopic] = useState('Tất cả');
+  const [likedOnly, setLikedOnly] = useState(false);
+  const filteredPosts = posts.filter(post =>
+    (selectedTopic === 'Tất cả' || post.topic === selectedTopic)
+    && (!likedOnly || post.liked)
+  );
 
   console.log("Render App");
 
@@ -56,13 +63,46 @@ function App() {
     <>
       <Header />
       <main className="page">
-        <CreatePostForm onAddPost={handleAddPost} />
-
+        {/* <CreatePostForm onAddPost={handleAddPost} /> */}
+        <div className="feed-controls">
+          <button type="button" onClick={() => setShowForm(v => !v)}>
+          {showForm ? 'Đóng biểu mẫu' : 'Tạo bài viết'}
+          </button>
+        
         <button onClick={() => setShowFeed((prev) => !prev)}>
           {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
         </button>
+        </div>
+        {showForm && <CreatePostForm onAddPost={handleAddPost} />}
+        <div className="topic-filter-container">
+            <label htmlFor="topic-filter">Chủ đề: </label>
 
-        {showFeed && <NewsFeed posts={posts} onLike={handleLike} />}
+            <select
+                id="topic-filter"
+                value={selectedTopic}
+                onChange={e => setSelectedTopic(e.target.value)}
+            >
+                <option value="Tất cả">Tất cả</option>
+                <option value="React">React</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="UI/UX">UI/UX</option>
+                <option value="Chia sẻ học tập">Chia sẻ học tập</option>
+            </select>
+        </div>
+        <label className="liked-filter">
+            <input
+                type="checkbox"
+                checked={likedOnly}
+                onChange={e => setLikedOnly(e.target.checked)}
+            />
+            Chỉ xem bài đã thích
+        </label>
+
+        {showFeed && (<NewsFeed
+                      posts={filteredPosts}
+                      onLike={handleLike}
+                      />
+        )}
       </main>
       <Footer />
     </>
