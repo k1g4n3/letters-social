@@ -6,6 +6,9 @@ function NewsFeed({ posts, onLike }) {
     console.log("NewsFeed: effect setup");
     return () => console.log("NewsFeed: effect cleanup");
   }, []);
+  if (posts.length === 0) {
+    return <section className="empty-feed">Chưa có bài viết nào. Hãy đăng bài đầu tiên!</section>;
+  };
   return (
     <section className="feed">
       <h2 style = {{ color: '#00a18f' }}>Bảng tin ({posts.length} bài viết)</h2>
