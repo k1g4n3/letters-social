@@ -4,6 +4,7 @@ import CreatePostForm from "./components/CreatePostForm";
 import NewsFeed from "./components/NewsFeed";
 import Footer from "./components/Footer";
 import { initialPosts } from "./data/posts";
+import { getPosts } from "./services/postServices";
 
 function App() {
   const [posts, setPosts] = useState(initialPosts);
@@ -11,6 +12,8 @@ function App() {
   const [showForm, setShowForm] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState('Tất cả');
   const [likedOnly, setLikedOnly] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const filteredPosts = posts.filter(post =>
     (selectedTopic === 'Tất cả' || post.topic === selectedTopic)
     && (!likedOnly || post.liked)
@@ -55,6 +58,24 @@ function App() {
     );
   }
 
+    useEffect(() => {
+    const controller = new AbortController();
+    async function loadPosts() {
+      try {
+        setLoading(true);
+        setError('');
+        const apiPosts = await getPosts(controller.signal);
+        setPosts(current => [...current, ...apiPosts]);
+      } catch (err) {
+        if (err.name !== 'AbortError') setError(err.message);
+      } finally {
+        if (!controller.signal.aborted) setLoading(false);
+      }
+    }
+    loadPosts();
+    return () => controller.abort();
+  }, []);
+
   useEffect(() => {
     document.title = `Letters Social - ${posts.length} bài viết`;
   }, [posts.length]);
@@ -97,7 +118,8 @@ function App() {
             />
             Chỉ xem bài đã thích
         </label>
-
+        {loading && <p role="status">Đang tải bài viết từ API...</p>}
+        {error && <p role="alert">{error}. Đang dùng dữ liệu mẫu.</p>}
         {showFeed && (<NewsFeed
                       posts={filteredPosts}
                       onLike={handleLike}
