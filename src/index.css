@@ -180,3 +180,7 @@ button.liked-button:hover {
     cursor: pointer;
     accent-color: #00a18f;
 }
+
+.post-counts{
+    color: white;
+}
