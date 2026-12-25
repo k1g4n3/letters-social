@@ -11,7 +11,7 @@ function NewsFeed({ posts, onLike }) {
   };
   return (
     <section className="feed">
-      <h2 style = {{ color: '#00a18f' }}>Bảng tin ({posts.length} bài viết)</h2>
+      <h2>Bảng tin ({posts.length} bài viết)</h2>
       {posts.map(post => <PostCard key={post.id} post={post} onLike={onLike} />)}
     </section>
   );
