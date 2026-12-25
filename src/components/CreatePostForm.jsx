@@ -36,7 +36,7 @@ function CreatePostForm({ onAddPost }) {
     return nextErrors;
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     // Bước 1: Khử trùng dữ liệu trước khi kiểm tra
@@ -51,7 +51,7 @@ function CreatePostForm({ onAddPost }) {
     }
 
     // Bước 3: Truyền dữ liệu hợp lệ lên component cha (App)
-    onAddPost({
+    await onAddPost({
       author: cleanAuthor,
       topic,
       content: cleanContent,
