@@ -14,10 +14,16 @@ function App() {
   const [likedOnly, setLikedOnly] = useState(false);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [reloading, setReloading] = useState(false);
   const filteredPosts = posts.filter(post =>
     (selectedTopic === 'Tất cả' || post.topic === selectedTopic)
     && (!likedOnly || post.liked)
   );
+  const apiPostCount = posts.filter(
+  post => String(post.id).startsWith("api-")
+  ).length;
+
+  const localPostCount = posts.length - apiPostCount;
 
   console.log("Render App");
 
@@ -41,6 +47,28 @@ function App() {
     // Thêm bài viết mới lên đầu danh sách theo nguyên tắc bất biến
     setPosts((prev) => [newPost, ...prev]);
   }
+
+  async function handleReloadPosts() {
+  try {
+    setReloading(true);
+
+    const apiPosts = await getPosts();
+
+    setPosts((prev) => [
+      ...apiPosts,
+      ...prev.filter(
+        post => !String(post.id).startsWith("api-")
+      )
+    ]);
+
+  } catch (err) {
+    console.error("Reload failed:", err);
+    setError(err.message);
+
+  } finally {
+    setReloading(false);
+  }
+}
 
   function handleLike(id) {
     setPosts((prev) =>
@@ -85,7 +113,16 @@ function App() {
       <Header />
       <main className="page">
         {/* <CreatePostForm onAddPost={handleAddPost} /> */}
+
         <div className="feed-controls">
+          <button
+            type="button"
+            onClick={handleReloadPosts}
+            disabled={reloading}
+          >
+            {reloading ? "Đang tải..." : "Tải lại từ API"}
+          </button>
+
           <button type="button" onClick={() => setShowForm(v => !v)}>
           {showForm ? 'Đóng biểu mẫu' : 'Tạo bài viết'}
           </button>
@@ -109,6 +146,11 @@ function App() {
                 <option value="UI/UX">UI/UX</option>
                 <option value="Chia sẻ học tập">Chia sẻ học tập</option>
             </select>
+        </div>
+        <div className="post-counts">
+          <p>Số bài viết từ API: {apiPostCount}</p>
+          <p>Số bài viết cục bộ: {localPostCount}</p>
+          <p>Tổng số bài viết: {posts.length}</p>
         </div>
         <label className="liked-filter">
             <input
