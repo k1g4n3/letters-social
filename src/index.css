@@ -1,88 +1,258 @@
-* { box-sizing: border-box; }
-body { margin: 0; background: #0e2926; color: #0e2926; font-family: Arial, sans-serif; }
-.header { background: #00a18f; color: white; text-align: center; padding: 22px; }
-.header h1 { margin: 0 0 8px; }
-.header p { margin: 0; }
-.page { max-width: 760px; margin: 25px auto; padding: 0 16px; min-height: 65vh; }
-.feed { margin-top: 18px; }
-.post-card { background: white; border-radius: 12px; padding: 18px; margin: 14px 0; box-shadow: 0 2px 8px #0001; }
-.post-meta, .post-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.post-meta span { color: #64748b; font-size: 13px; }
-button { background: #00a18f; color: white; border: 0; border-radius: 8px; padding: 10px 15px; cursor: pointer; }
-button:hover { background: #007d6b; }
-.footer { text-align: center; padding: 20px; background: #e2e8f0; }
 
-/* Form tạo bài viết - Buổi 6 */
+/* =================================
+   DARK CINEMATIC THEME
+   Original Letters Social colors
+================================= */
+
+:root {
+  --background: #071b1a;
+  --surface: #163b37;
+  --surface-hover: #1b4943;
+  --primary: #00a18f;
+  --primary-hover: #007d6b;
+  --primary-glow: #00ffae;
+  --text: #f1f5f9;
+  --muted: #a3b8b3;
+  --border: #28534d;
+  --danger: #e11d48;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* HEADER */
+
+.header {
+  background: linear-gradient(135deg, #0e2926, #007d6b);
+  color: white;
+  text-align: center;
+  padding: 32px 20px;
+  border-bottom: 1px solid var(--primary);
+  box-shadow: 0 5px 25px #00a18f30;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+  font-size: 30px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px #00a18f80;
+}
+
+.header p {
+  margin: 0;
+  color: #c6e8df;
+}
+
+/* MAIN PAGE */
+
+.page {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 0 16px;
+  min-height: 65vh;
+}
+
+/* BUTTONS */
+
+button {
+  background: var(--primary);
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 11px 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 0 15px #00a18f70;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* FEED CONTROLS */
+
+.feed-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* POST FORM */
+
 .post-form-card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 8px #0001;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 25px #0005;
 }
 
 .post-form-card h2 {
-  margin: 0 0 14px;
-  font-size: 18px;
+  margin: 0 0 18px;
+  color: var(--primary-glow);
+  font-size: 20px;
 }
 
 .post-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 
 .form-group label {
+  color: var(--text);
   font-weight: bold;
   font-size: 14px;
 }
 
 .form-group input,
 .form-group select,
-.form-group textarea {
+.form-group textarea,
+.topic-filter-container select {
   width: 100%;
-  padding: 10px 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  padding: 11px 13px;
+  background: #0e2926;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
   font-family: inherit;
   font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .form-group input:focus,
 .form-group select:focus,
-.form-group textarea:focus {
+.form-group textarea:focus,
+.topic-filter-container select:focus {
   outline: none;
-  border-color: #00ffae;
+  border-color: var(--primary-glow);
+  box-shadow: 0 0 10px #00a18f50;
+}
+
+.form-group textarea {
+  resize: vertical;
 }
 
 .error-text {
-  color: #dc2626;
+  color: #fb7185;
   font-size: 13px;
 }
+
+/* TOPIC BADGE */
 
 .topic-badge {
   display: inline-block;
   margin-left: 8px;
-  padding: 2px 8px;
-  background: #dbeafe;
-  color: #00c5c5;
+  padding: 4px 10px;
+  background: #00a18f25;
+  color: #50e8cf;
+  border: 1px solid #00a18f70;
   border-radius: 999px;
   font-size: 12px;
   font-weight: bold;
 }
 
-/* Floating emoji effect when liking a post */
+/* NEWS FEED */
+
+.feed {
+  margin-top: 22px;
+}
+
+.feed h2 {
+  color: var(--primary);
+  margin-bottom: 18px;
+}
+
+/* POST CARDS */
+
+.post-card {
+  background: linear-gradient(145deg, #163b37, #102e2a);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 7px 20px #0004;
+  transition: transform 0.25s, border-color 0.25s,
+              box-shadow 0.25s;
+}
+
+.post-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 25px #00a18f20;
+}
+
+.post-meta,
+.post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.post-meta strong {
+  color: white;
+}
+
+.post-meta span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.post-content {
+  color: #e2eeeb;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* LIKE BUTTON */
+
 .like-button-container {
   position: relative;
   display: inline-flex;
   align-items: center;
 }
+
+button.liked-button {
+  background: #4a172c;
+  color: #ff8ca8;
+  border: 1px solid #e11d4880;
+}
+
+button.liked-button:hover {
+  background: #651d3a;
+  box-shadow: 0 0 15px #e11d4850;
+}
+
+/* FLOATING LIKE EMOJI */
 
 .floating-like-emoji {
   position: absolute;
@@ -110,77 +280,101 @@ button:hover { background: #007d6b; }
   }
 }
 
-
-/* Visual state for a post that has been liked */
-button.liked-button {
-  background: hsl(302, 100%, 92%);
-  color: #e11d48;
-}
-
-button.liked-button:hover {
-  background: #ffaef8;
-}
-
-.empty-feed {
-    margin-top: 18px;
-    padding: 35px 20px;
-    color: white;
-    text-align: center;
-    font-size: 16px;
-}
-
-.feed-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    margin-bottom: 15px;
-}
-
-.feed-controls button {
-    display: inline-block;
-}
-
-.post-content {
-    overflow-wrap: anywhere;
-    word-break: normal;
-    white-space: pre-wrap;
-}
+/* FILTERS */
 
 .topic-filter-container {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    width: 100%;
-    margin: 15px 0;
-    padding: 0;
-    text-align: left;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
 }
 
-.topic-filter-container label {
-    color: white;
+.topic-filter-container label,
+.liked-filter {
+  color: var(--text);
 }
 
 .topic-filter-container select {
-    margin: 0;
+  width: auto;
 }
 
 .liked-filter {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 10px 0;
-    color: white;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0;
+  cursor: pointer;
 }
 
 .liked-filter input {
-    width: 16px;
-    height: 16px;
-    cursor: pointer;
-    accent-color: #00a18f;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--primary);
 }
 
-.post-counts{
-    color: white;
+/* EMPTY FEED */
+
+.empty-feed {
+  margin-top: 18px;
+  padding: 35px 20px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: 15px;
+  text-align: center;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 25px 20px;
+  background: #0e2926;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+.footer input {
+  background: var(--surface);
+  color: white;
+  border: 1px solid var(--border) !important;
+}
+
+.footer input:focus {
+  outline: none;
+  border-color: var(--primary) !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .page {
+    margin: 20px auto;
+  }
+
+  .feed-controls {
+    flex-wrap: wrap;
+  }
+
+  .feed-controls button {
+    flex: 1;
+  }
+
+  .post-card {
+    padding: 16px;
+  }
+
+  .post-meta {
+    align-items: flex-start;
+  }
+
+  .topic-filter-container {
+    flex-wrap: wrap;
+  }
 }
