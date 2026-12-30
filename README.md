@@ -15,9 +15,11 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
 
-## Community map (Leaflet + OpenStreetMap)
+## Community map (Mapbox)
 
-The footer includes an interactive map powered by Leaflet and OpenStreetMap. No Mapbox account or API token is needed. Clicking the map places a marker and displays the selected latitude and longitude. The map opens centered on Ho Chi Minh City.
+The footer includes an interactive Mapbox map. Clicking the map places a marker and displays the selected latitude and longitude. The map opens centered on Ho Chi Minh City.
+
+Set `VITE_MAPBOX_ACCESS_TOKEN` to a Mapbox **public** (`pk.`) access token when running locally. For GitHub Pages, add the same value as a repository Actions secret named `VITE_MAPBOX_ACCESS_TOKEN`; the deployment workflow passes it to the Vite build. Use a public token restricted to your deployed domain because Vite includes it in the browser bundle.
 
 Install dependencies and start the app:
 
@@ -26,12 +28,10 @@ npm install
 npm run dev
 ```
 
-Please keep the OpenStreetMap attribution visible. The public OpenStreetMap tile service is intended for modest use and is subject to its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). For a high-traffic production app, use a tile provider or host tiles that meets your usage needs.
-
 ## Location search and post locations
 
-- The community map supports searching for a place or address. Search results move the Leaflet map and place a marker.
+- The community map supports searching for a place or address. Search results move the Mapbox map and place a marker.
 - The post composer also supports searching for and attaching one location to a post.
 - Attached post locations link to OpenStreetMap and show the selected coordinates.
 - Location lookup uses the public Nominatim search endpoint. Requests are only sent after a user submits a search (not on every keystroke). For higher-volume or production use, use a hosted geocoding provider or your own Nominatim instance and follow the provider's usage policy.
-- Map tiles are provided by OpenStreetMap contributors; keep the visible attribution on the map.
+- Map tiles and the fixed community landmark lookup are provided by Mapbox.
