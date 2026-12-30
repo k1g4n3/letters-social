@@ -378,3 +378,275 @@ button.liked-button:hover {
     flex-wrap: wrap;
   }
 }
+
+
+/* =================================
+   TWO-COLUMN DASHBOARD
+================================= */
+
+.page.dashboard-layout {
+  width: 95%;
+  max-width: 1500px;
+
+  margin: 20px auto;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 25px;
+
+  align-items: start;
+  overflow: visible;
+}
+/* RIGHT DASHBOARD SIDEBAR */
+
+/* RIGHT DASHBOARD SIDEBAR */
+.dashboard-sidebar {
+  /* Scroll normally until the dashboard's bottom reaches the viewport bottom. */
+  position: sticky;
+  top: auto;
+  bottom: 0;
+  align-self: end;
+
+  max-height: 100vh;
+  height: auto;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior-y: auto;
+
+  background: linear-gradient(145deg, #0e2926, #102e2a);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+
+  box-shadow: 0 8px 25px #0005;
+}
+
+
+.dashboard-sidebar h2,
+.dashboard-sidebar h3 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+.dashboard-sidebar h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+.sidebar-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-buttons button {
+  width: 100%;
+}
+
+/* SIDEBAR SECTIONS */
+
+.sidebar-filters,
+.post-statistics {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.post-statistics p {
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* FORM INSIDE SIDEBAR */
+
+.dashboard-sidebar .post-form-card {
+  padding: 15px;
+  margin-top: 20px;
+}
+
+.dashboard-sidebar .post-form-card h2 {
+  font-size: 17px;
+}
+
+/* LEFT NEWS FEED */
+.dashboard-feed {
+  min-width: 0;
+  height: auto;
+  overflow: visible;
+  padding-right: 10px;
+}
+
+.dashboard-feed > h2 {
+  color: var(--primary);
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dashboard-feed .post-card {
+  width: 100%;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .page.dashboard-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 92%;
+  }
+
+  .dashboard-sidebar {
+    position: static;
+  }
+
+  .sidebar-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 450px) {
+  .sidebar-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* HIDE SCROLLBARS WITHOUT DISABLING SCROLLING */
+
+html,
+body,
+.dashboard-sidebar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.dashboard-sidebar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+
+/* =================================
+   COMPACT STICKY HEADER
+================================= */
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  min-height: 68px;
+  padding: 10px 3%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  background: rgba(14, 41, 38, 0.96);
+  backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 5px 20px #0004;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-logo {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--primary);
+  color: white;
+
+  border-radius: 12px;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.header-brand h1 {
+  margin: 0;
+  font-size: 19px;
+  color: var(--primary);
+}
+
+.header-brand p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.sidebar-toggle {
+  padding: 10px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.sidebar-toggle:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary);
+}
+
+/* =================================
+   SIDEBAR TOGGLE LAYOUT
+================================= */
+
+.page.dashboard-layout.sidebar-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sidebar-hidden .dashboard-sidebar {
+  display: none;
+}
+
+.sidebar-hidden .dashboard-feed {
+  width: 100%;
+}
+
+/* MOBILE HEADER */
+
+@media (max-width: 500px) {
+  .app-header {
+    padding: 10px 4%;
+  }
+
+  .header-brand h1 {
+    font-size: 15px;
+  }
+
+  .header-brand p {
+    display: none;
+  }
+
+  .header-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .sidebar-toggle {
+    font-size: 11px;
+    padding: 9px;
+  }
+}
