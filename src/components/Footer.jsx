@@ -86,7 +86,7 @@ function Footer() {
         <section className="footer-feedback-column">
           <h2>Letters Social Mini</h2>
           <p>© 2026 | Kết nối và chia sẻ cùng cộng đồng.</p>
-          <a href="https://github.com/k1g4n3/">GitHub</p>
+          <a href="https://github.com/k1g4n3/">GitHub</a>
           <form onSubmit={handleFeedbackSubmit} className="footer-feedback-form">
             <label htmlFor="footer-feedback">Góp ý cho dự án</label>
             <div className="footer-feedback-controls">
