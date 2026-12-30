@@ -16,10 +16,12 @@ function App() {
   const [error, setError] = useState("");
   const [reloading, setReloading] = useState(false);
   const [showSidebar, setShowSidebar] = useState(true);
-  const filteredPosts = posts.filter(post =>
-    (selectedTopic === 'Tất cả' || post.topic === selectedTopic)
-    && (!likedOnly || post.liked)
-  );
+  const filteredPosts = [...posts]
+    .filter(post =>
+      (selectedTopic === 'Tất cả' || post.topic === selectedTopic)
+      && (!likedOnly || post.liked)
+    )
+    .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))); 
   const apiPostCount = posts.filter(
   post => String(post.id).startsWith("api-")
   ).length;
@@ -41,8 +43,13 @@ function App() {
       topic: newPostData.topic,
       time: formattedTime,
       content: newPostData.content,
+      imageUrl: newPostData.imageUrl || '',
+      location: newPostData.location || null,
+      avatarUrl: '',
       likes: 0,
       liked: false,
+      pinned: false,
+      comments: [],
     };
 
     // Thêm bài viết mới lên đầu danh sách theo nguyên tắc bất biến
@@ -70,6 +77,35 @@ function App() {
     setReloading(false);
   }
 }
+
+  function handlePin(id) {
+    setPosts(prev => prev.map(post =>
+      post.id === id ? { ...post, pinned: !post.pinned } : post
+    ));
+  }
+
+  function handleComment(id, text) {
+    const cleanText = text.trim();
+    if (!cleanText) return;
+    const comment = { id: `${Date.now()}-${Math.random()}`, author: 'Bạn', text: cleanText, time: new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' }) };
+    setPosts(prev => prev.map(post =>
+      post.id === id ? { ...post, comments: [...(post.comments || []), comment] } : post
+    ));
+  }
+
+  async function handleShare(post) {
+    const shareUrl = `${window.location.origin}${window.location.pathname}#post-${post.id}`;
+    const shareData = { title: `Bài viết của ${post.author}`, text: post.content, url: shareUrl };
+    try {
+      if (navigator.share) await navigator.share(shareData);
+      else { await navigator.clipboard.writeText(`${post.content}\n${shareUrl}`); window.alert('Đã sao chép liên kết bài viết!'); }
+    } catch (err) {
+      if (err.name !== 'AbortError') {
+        try { await navigator.clipboard.writeText(`${post.content}\n${shareUrl}`); window.alert('Đã sao chép liên kết bài viết!'); }
+        catch { window.alert('Không thể chia sẻ tự động. Hãy sao chép đường dẫn trên thanh địa chỉ.'); }
+      }
+    }
+  }
 
   function handleLike(id) {
     setPosts((prev) =>
@@ -149,6 +185,9 @@ function App() {
               <NewsFeed
                 posts={filteredPosts}
                 onLike={handleLike}
+                onPin={handlePin}
+                onComment={handleComment}
+                onShare={handleShare}
               />
             ) : (
               <div className="empty-feed">
