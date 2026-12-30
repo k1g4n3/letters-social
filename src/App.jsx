@@ -125,7 +125,20 @@ function App() {
         {/* LEFT FEED - 2/3 */}
         <section className="dashboard-feed">
 
-          <h2>Bảng tin</h2>
+          <div className="feed-heading">
+            <h2>Bảng tin</h2>
+            <button
+              type="button"
+              className="create-post-toggle"
+              onClick={() => setShowForm(v => !v)}
+            >
+              {showForm ? "Đóng biểu mẫu" : "Tạo bài viết"}
+            </button>
+          </div>
+
+          {showForm && (
+            <CreatePostForm onAddPost={handleAddPost} />
+          )}
 
           {error && (
             <p className="error-text">{error}</p>
@@ -169,22 +182,11 @@ function App() {
 
             <button
               type="button"
-              onClick={() => setShowForm(v => !v)}
-            >
-              {showForm ? "Đóng biểu mẫu" : "Tạo bài viết"}
-            </button>
-
-            <button
-              type="button"
               onClick={() => setShowFeed(prev => !prev)}
             >
               {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
             </button>
           </div>
-
-          {showForm && (
-            <CreatePostForm onAddPost={handleAddPost} />
-          )}
 
           <div className="sidebar-filters">
 
