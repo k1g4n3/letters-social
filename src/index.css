@@ -326,25 +326,160 @@ button.liked-button:hover {
   text-align: center;
 }
 
-/* FOOTER */
+/* FOOTER + LEAFLET / OPENSTREETMAP */
 
 .footer {
-  text-align: center;
-  padding: 25px 20px;
+  padding: 30px 4%;
   background: #0e2926;
   color: var(--muted);
   border-top: 1px solid var(--border);
 }
 
-.footer input {
+.footer-content {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.footer-map-column,
+.footer-feedback-column {
+  min-width: 0;
+}
+
+.footer-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.footer h2,
+.map-panel h3 {
+  margin: 0 0 12px;
+  color: var(--primary);
+}
+
+.footer-section-heading h2 {
+  margin: 0;
+}
+
+.map-panel {
+  padding: 16px;
   background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-align: left;
+}
+
+.map-panel h3 {
+  font-size: 16px;
+}
+
+.leaflet-map-canvas {
+  width: 100%;
+  height: 75px;
+  min-height: 50px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #102e2a;
+}
+
+.map-location-status {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-feedback-column {
+  text-align: left;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.footer-feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.footer-feedback-form label {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.footer-feedback-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: #0e2926;
   color: white;
-  border: 1px solid var(--border) !important;
+  border: 1px solid var(--border);
+  border-radius: 8px;
 }
 
 .footer input:focus {
   outline: none;
   border-color: var(--primary) !important;
+}
+
+.footer-notice {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Leaflet controls and the custom teal location marker. */
+.leaflet-control-container {
+  z-index: 2;
+}
+
+.community-map-marker-wrapper {
+  background: transparent;
+  border: 0;
+}
+
+.community-map-marker {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #ffffff;
+  border-radius: 50% 50% 50% 0;
+  background: #00a18f;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  transform: rotate(-45deg);
+}
+
+.leaflet-container {
+  font-family: Arial, sans-serif;
+  z-index: 0;
+}
+
+.leaflet-control-attribution {
+  font-size: 10px !important;
+}
+
+@media (max-width: 800px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .leaflet-map-canvas {
+    height: 300px;
+  }
 }
 
 /* RESPONSIVE DESIGN */
@@ -580,6 +715,12 @@ body::-webkit-scrollbar,
   font-weight: bold;
 }
 
+.header-logo img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
 .header-brand h1 {
   margin: 0;
   font-size: 19px;
@@ -648,5 +789,37 @@ body::-webkit-scrollbar,
   .sidebar-toggle {
     font-size: 11px;
     padding: 9px;
+  }
+}
+
+
+/* CREATE POST CONTROL - LEFT NEWS FEED */
+.feed-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.feed-heading h2 {
+  margin: 0;
+  color: var(--primary);
+}
+
+.create-post-toggle {
+  flex-shrink: 0;
+}
+
+@media (max-width: 500px) {
+  .feed-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .create-post-toggle {
+    width: 100%;
   }
 }
