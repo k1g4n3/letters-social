@@ -1,11 +1,29 @@
 import { useRef, useState } from "react";
 import MapView from "./MapView";
+import { searchLocation } from "../services/geocoding";
 
 function Footer() {
   const feedbackRef = useRef(null);
   const [notice, setNotice] = useState("");
   const [showMap, setShowMap] = useState(true);
   const [selectedLocation, setSelectedLocation] = useState(null);
+  const [locationQuery, setLocationQuery] = useState("");
+  const [searchingLocation, setSearchingLocation] = useState(false);
+  const [mapSearchError, setMapSearchError] = useState("");
+
+  async function handleMapSearch(e) {
+    e.preventDefault();
+    try {
+      setSearchingLocation(true);
+      setMapSearchError("");
+      const result = await searchLocation(locationQuery);
+      setSelectedLocation(result);
+    } catch (error) {
+      setMapSearchError(error.message);
+    } finally {
+      setSearchingLocation(false);
+    }
+  }
 
   function handleFeedbackSubmit(e) {
     e.preventDefault();
@@ -39,10 +57,24 @@ function Footer() {
           {showMap && (
             <section className="map-panel">
               <h3>Bản đồ cộng đồng Letters Social Mini</h3>
-              <MapView onLocationChange={setSelectedLocation} />
+              <form className="map-search-form" onSubmit={handleMapSearch}>
+                <input
+                  type="search"
+                  value={locationQuery}
+                  onChange={event => setLocationQuery(event.target.value)}
+                  placeholder="Tìm địa điểm hoặc địa chỉ..."
+                  aria-label="Tìm địa điểm trên bản đồ"
+                />
+                <button type="submit" disabled={searchingLocation || !locationQuery.trim()}>
+                  {searchingLocation ? "Đang tìm..." : "Tìm kiếm"}
+                </button>
+              </form>
+              {mapSearchError && <p className="map-search-error" role="alert">{mapSearchError}</p>}
+              <MapView onLocationChange={setSelectedLocation} focusLocation={selectedLocation} />
               {selectedLocation ? (
                 <p className="map-location-status">
-                  Đã chọn: {selectedLocation.lat.toFixed(5)}, {selectedLocation.lng.toFixed(5)}
+                  {selectedLocation.label ? `Địa điểm: ${selectedLocation.label}` : "Đã chọn vị trí trên bản đồ"}
+                  <br />Tọa độ: {selectedLocation.lat.toFixed(5)}, {selectedLocation.lng.toFixed(5)}
                 </p>
               ) : (
                 <p className="map-location-status">Nhấn vào bản đồ để chọn vị trí.</p>
@@ -54,6 +86,7 @@ function Footer() {
         <section className="footer-feedback-column">
           <h2>Letters Social Mini</h2>
           <p>© 2026 | Kết nối và chia sẻ cùng cộng đồng.</p>
+          <p>https://github.com/k1g4n3/</p>
           <form onSubmit={handleFeedbackSubmit} className="footer-feedback-form">
             <label htmlFor="footer-feedback">Góp ý cho dự án</label>
             <div className="footer-feedback-controls">

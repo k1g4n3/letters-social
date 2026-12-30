@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { searchLocation } from "../services/geocoding";
 
 const MAX_CONTENT_LENGTH = 250;
 
@@ -14,6 +15,11 @@ function CreatePostForm({ onAddPost }) {
   const [author, setAuthor] = useState("");
   const [topic, setTopic] = useState("React");
   const [content, setContent] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
+  const [locationQuery, setLocationQuery] = useState("");
+  const [location, setLocation] = useState(null);
+  const [locationLoading, setLocationLoading] = useState(false);
+  const [locationError, setLocationError] = useState("");
   const [errors, setErrors] = useState({});
 
   function validateForm(cleanAuthor, cleanContent) {
@@ -36,6 +42,20 @@ function CreatePostForm({ onAddPost }) {
     return nextErrors;
   }
 
+  async function handleLocationSearch() {
+    try {
+      setLocationLoading(true);
+      setLocationError("");
+      const result = await searchLocation(locationQuery);
+      setLocation(result);
+      setLocationQuery(result.label);
+    } catch (error) {
+      setLocationError(error.message);
+    } finally {
+      setLocationLoading(false);
+    }
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -55,12 +75,18 @@ function CreatePostForm({ onAddPost }) {
       author: cleanAuthor,
       topic,
       content: cleanContent,
+      imageUrl: imageUrl.trim(),
+      location,
     });
 
     // Bước 4: Đặt lại form về trạng thái ban đầu
     setAuthor("");
     setTopic("React");
     setContent("");
+    setImageUrl("");
+    setLocationQuery("");
+    setLocation(null);
+    setLocationError("");
     setErrors({});
   }
 
@@ -112,6 +138,37 @@ function CreatePostForm({ onAddPost }) {
             }}
           />
           {errors.content && <small className="error-text">{errors.content}</small>}
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="post-image-url">Ảnh bài viết (không bắt buộc)</label>
+          <input
+            id="post-image-url"
+            type="url"
+            placeholder="Dán đường dẫn ảnh (https://...)"
+            value={imageUrl}
+            onChange={event => setImageUrl(event.target.value)}
+          />
+          <small className="form-hint">Dùng liên kết ảnh công khai bắt đầu bằng https://</small>
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="post-location-search">Địa điểm bài viết (không bắt buộc)</label>
+          <div className="location-search-controls">
+            <input
+              id="post-location-search"
+              type="search"
+              placeholder="Tìm quán cà phê, trường học, địa chỉ..."
+              value={locationQuery}
+              onChange={event => { setLocationQuery(event.target.value); setLocation(null); setLocationError(""); }}
+            />
+            <button type="button" onClick={handleLocationSearch} disabled={locationLoading || !locationQuery.trim()}>
+              {locationLoading ? "Đang tìm..." : "Tìm địa điểm"}
+            </button>
+          </div>
+          {location && <p className="location-selected">📍 Đã chọn: {location.label}</p>}
+          {locationError && <small className="error-text">{locationError}</small>}
+          <small className="form-hint">Tìm kiếm rồi đính kèm địa điểm vào bài viết.</small>
         </div>
 
         <button type="submit">Đăng bài</button>

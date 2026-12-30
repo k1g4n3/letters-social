@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 
-function MapView({ onLocationChange }) {
+function MapView({ onLocationChange, focusLocation }) {
   const mapContainerRef = useRef(null);
   const mapRef = useRef(null);
   const markerRef = useRef(null);
@@ -58,6 +58,22 @@ function MapView({ onLocationChange }) {
       mapRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !focusLocation) return;
+
+    const point = [focusLocation.lat, focusLocation.lng];
+    map.flyTo(point, Math.max(map.getZoom(), 14), { duration: 0.8 });
+    const markerIcon = L.divIcon({
+      className: "community-map-marker-wrapper",
+      html: '<span class="community-map-marker"></span>',
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+    });
+    if (markerRef.current) markerRef.current.setLatLng(point);
+    else markerRef.current = L.marker(point, { icon: markerIcon }).addTo(map);
+  }, [focusLocation]);
 
   return (
     <div
