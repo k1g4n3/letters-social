@@ -162,7 +162,7 @@ function App() {
         <section className="dashboard-feed">
 
           <div className="feed-heading">
-            <h2>Bảng tin</h2>
+            
             <button
               type="button"
               className="create-post-toggle"
