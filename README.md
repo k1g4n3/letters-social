@@ -27,3 +27,11 @@ npm run dev
 ```
 
 Please keep the OpenStreetMap attribution visible. The public OpenStreetMap tile service is intended for modest use and is subject to its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). For a high-traffic production app, use a tile provider or host tiles that meets your usage needs.
+
+## Location search and post locations
+
+- The community map supports searching for a place or address. Search results move the Leaflet map and place a marker.
+- The post composer also supports searching for and attaching one location to a post.
+- Attached post locations link to OpenStreetMap and show the selected coordinates.
+- Location lookup uses the public Nominatim search endpoint. Requests are only sent after a user submits a search (not on every keystroke). For higher-volume or production use, use a hosted geocoding provider or your own Nominatim instance and follow the provider's usage policy.
+- Map tiles are provided by OpenStreetMap contributors; keep the visible attribution on the map.
