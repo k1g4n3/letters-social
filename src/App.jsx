@@ -15,6 +15,7 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloading, setReloading] = useState(false);
+  const [showSidebar, setShowSidebar] = useState(true);
   const filteredPosts = posts.filter(post =>
     (selectedTopic === 'Tất cả' || post.topic === selectedTopic)
     && (!likedOnly || post.liked)
@@ -110,64 +111,122 @@ function App() {
 
   return (
     <>
-      <Header />
-      <main className="page">
-        {/* <CreatePostForm onAddPost={handleAddPost} /> */}
+      <Header
+        showSidebar={showSidebar}
+        onToggleSidebar={() => setShowSidebar(prev => !prev)}
+      />
 
-        <div className="feed-controls">
-          <button
-            type="button"
-            onClick={handleReloadPosts}
-            disabled={reloading}
-          >
-            {reloading ? "Đang tải..." : "Tải lại từ API"}
-          </button>
+      <main
+        className={`page dashboard-layout ${
+          showSidebar ? "" : "sidebar-hidden"
+        }`}
+      >
 
-          <button type="button" onClick={() => setShowForm(v => !v)}>
-          {showForm ? 'Đóng biểu mẫu' : 'Tạo bài viết'}
-          </button>
-        
-        <button onClick={() => setShowFeed((prev) => !prev)}>
-          {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
-        </button>
-        </div>
-        {showForm && <CreatePostForm onAddPost={handleAddPost} />}
-        <div className="topic-filter-container">
-            <label htmlFor="topic-filter">Chủ đề: </label>
+        {/* LEFT FEED - 2/3 */}
+        <section className="dashboard-feed">
 
-            <select
+          <h2>Bảng tin</h2>
+
+          {error && (
+            <p className="error-text">{error}</p>
+          )}
+
+          {showFeed && (
+            filteredPosts.length > 0 ? (
+              <NewsFeed
+                posts={filteredPosts}
+                onLike={handleLike}
+              />
+            ) : (
+              <div className="empty-feed">
+                Không tìm thấy bài viết nào.
+              </div>
+            )
+          )}
+
+          {!showFeed && (
+            <div className="empty-feed">
+              Bảng tin hiện đang được ẩn.
+            </div>
+          )}
+
+        </section>
+
+
+        {/* RIGHT DASHBOARD - 1/3 */}
+        <aside className="dashboard-sidebar">
+
+          <h2>Control Panel</h2>
+
+          <div className="sidebar-buttons">
+            <button
+              type="button"
+              onClick={handleReloadPosts}
+              disabled={reloading}
+            >
+              {reloading ? "Đang tải..." : "Tải lại từ API"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowForm(v => !v)}
+            >
+              {showForm ? "Đóng biểu mẫu" : "Tạo bài viết"}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setShowFeed(prev => !prev)}
+            >
+              {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
+            </button>
+          </div>
+
+          {showForm && (
+            <CreatePostForm onAddPost={handleAddPost} />
+          )}
+
+          <div className="sidebar-filters">
+
+            <h3>Bộ lọc bài viết</h3>
+
+            <div className="topic-filter-container">
+              <label htmlFor="topic-filter">Chủ đề:</label>
+
+              <select
                 id="topic-filter"
                 value={selectedTopic}
                 onChange={e => setSelectedTopic(e.target.value)}
-            >
+              >
                 <option value="Tất cả">Tất cả</option>
                 <option value="React">React</option>
                 <option value="JavaScript">JavaScript</option>
                 <option value="UI/UX">UI/UX</option>
                 <option value="Chia sẻ học tập">Chia sẻ học tập</option>
-            </select>
-        </div>
-        <div className="post-counts">
-          <p>Số bài viết từ API: {apiPostCount}</p>
-          <p>Số bài viết cục bộ: {localPostCount}</p>
-          <p>Tổng số bài viết: {posts.length}</p>
-        </div>
-        <label className="liked-filter">
-            <input
+              </select>
+            </div>
+
+            <label className="liked-filter">
+              <input
                 type="checkbox"
                 checked={likedOnly}
                 onChange={e => setLikedOnly(e.target.checked)}
-            />
-            Chỉ xem bài đã thích
-        </label>
-        {loading && <p role="status">Đang tải bài viết từ API...</p>}
-        {error && <p role="alert">{error}. Đang dùng dữ liệu mẫu.</p>}
-        {showFeed && (<NewsFeed
-                      posts={filteredPosts}
-                      onLike={handleLike}
-                      />
-        )}
+              />
+              Chỉ xem bài đã thích
+            </label>
+
+          </div>
+
+          <div className="post-statistics">
+            <h3>Thống kê</h3>
+            <p>Số bài viết từ API: {apiPostCount}</p>
+            <p>Số bài viết cục bộ: {localPostCount}</p>
+            <p>Tổng số bài viết: {posts.length}</p>
+          </div>
+
+        </aside>
       </main>
+
       <Footer />
     </>
   );
